@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       MainCrafts — Antigravity Landing Page
+       Author  : Antigravity IDE
+       Version : 1.0.0
+       Date    : 2025
+  ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <title>MainCrafts — Build Smarter, Defy Gravity</title>
+  <meta name="description" content="MainCrafts delivers next-generation architecture that elevates your workflow into a seamless, weightless digital ecosystem. Zero gravity speed, fluid responsiveness, infinite scalability." />
+  <meta name="keywords" content="MainCrafts, cloud, quantum scale, aero analytics, tech startup, antigravity, futuristic" />
+  <meta property="og:title" content="MainCrafts — Build Smarter, Defy Gravity" />
+  <meta property="og:description" content="Defy gravity with next-generation architecture." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts — Plus Jakarta Sans + Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Poppins:wght@700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- FontAwesome 6 CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- ============================================================
+       EMBEDDED STYLESHEET
+  ============================================================ -->
+  <style>
+    /* ─────────────────────────────────────────────────────────────
+       1. DESIGN TOKENS / CSS CUSTOM PROPERTIES
+    ───────────────────────────────────────────────────────────── */
+    :root {
+      /* Colors */
+      --bg-deep:        #0B0F19;
+      --bg-card:        rgba(255, 255, 255, 0.03);
+      --bg-glass:       rgba(11, 15, 25, 0.45);
+      --cyan-start:     #00F2FE;
+      --cyan-end:       #4FACFE;
+      --purple-accent:  #7F00FF;
+      --purple-hot:     #E100FF;
+      --text-white:     #FFFFFF;
+      --text-muted:     #94A3B8;
+      --border-glass:   rgba(255, 255, 255, 0.10);
+      --border-glow:    rgba(0, 242, 254, 0.35);
+
+      /* Gradients */
+      --grad-cyan:      linear-gradient(135deg, var(--cyan-start), var(--cyan-end));
+      --grad-purple:    linear-gradient(135deg, var(--purple-accent), var(--purple-hot));
+      --grad-hero:      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(79, 172, 254, 0.22) 0%, transparent 70%),
+                        radial-gradient(ellipse 60% 50% at 90% 60%, rgba(127, 0, 255, 0.18) 0%, transparent 65%),
+                        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(0, 242, 254, 0.14) 0%, transparent 60%);
+
+      /* Shadows */
+      --shadow-card:    0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      --shadow-glow:    0 0 30px rgba(0, 242, 254, 0.35), 0 0 60px rgba(0, 242, 254, 0.15);
+      --shadow-btn:     0 4px 20px rgba(0, 242, 254, 0.4);
+      --shadow-btn-hover: 0 8px 40px rgba(0, 242, 254, 0.65), 0 0 80px rgba(0, 242, 254, 0.2);
+
+      /* Spacing & Radii */
+      --radius-sm:  8px;
+      --radius-md:  16px;
+      --radius-lg:  24px;
+      --radius-xl:  32px;
+      --nav-h:      76px;
+
+      /* Transitions */
+      --ease:        all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --ease-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       2. GLOBAL RESET & BASE
+    ───────────────────────────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    /* Utility: gradient text */
+    .gradient-text {
+      background: var(--grad-cyan);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Utility: visually hidden (a11y) */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       3. ANIMATED FLOATING BLOBS (background orbs)
+    ───────────────────────────────────────────────────────────── */
+    .orbs-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.18;
+      animation: floatOrb 18s ease-in-out infinite;
+    }
+
+    .orb--1 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, var(--cyan-start), transparent 70%);
+      top: -120px; left: -100px;
+      animation-duration: 22s;
+    }
+    .orb--2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, var(--purple-accent), transparent 70%);
+      top: 30%; right: -80px;
+      animation-duration: 18s;
+      animation-delay: -6s;
+    }
+    .orb--3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, var(--purple-hot), transparent 70%);
+      bottom: 10%; left: 20%;
+      animation-duration: 26s;
+      animation-delay: -12s;
+    }
+    .orb--4 {
+      width: 250px; height: 250px;
+      background: radial-gradient(circle, var(--cyan-end), transparent 70%);
+      bottom: -60px; right: 25%;
+      animation-duration: 20s;
+      animation-delay: -4s;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%       { transform: translate(30px, -40px) scale(1.08); }
+      66%       { transform: translate(-20px, 30px) scale(0.95); }
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       4. GRID OVERLAY (subtle dot grid for "space" feel)
+    ───────────────────────────────────────────────────────────── */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       5. NAVBAR
+    ───────────────────────────────────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      padding: 0 clamp(1.25rem, 5vw, 3rem);
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid var(--border-glass);
+      transition: var(--ease);
+    }
+
+    /* Navbar scrolled state — slightly more opaque */
+    .navbar.scrolled {
+      background: rgba(11, 15, 25, 0.75);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* ── Logo ── */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.5px;
+      color: var(--text-white);
+      transition: var(--ease);
+    }
+
+    .logo__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      background: var(--grad-cyan);
+      border-radius: 10px;
+      font-size: 1rem;
+      color: var(--bg-deep);
+      box-shadow: var(--shadow-glow);
+      transition: var(--ease-bounce);
+    }
+
+    .logo:hover .logo__icon {
+      transform: translateY(-3px) rotate(-8deg);
+      box-shadow: var(--shadow-glow), 0 0 40px var(--cyan-start);
+    }
+
+    .logo span { background: var(--grad-cyan); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* ── Desktop Nav Links ── */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.75rem, 2.5vw, 2rem);
+      list-style: none;
+    }
+
+    .nav-links > li { position: relative; }
+
+    .nav-links > li > a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 6px 4px;
+      transition: var(--ease);
+      position: relative;
+    }
+
+    .nav-links > li > a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 2px;
+      background: var(--grad-cyan);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links > li > a:hover,
+    .nav-links > li > a.active {
+      color: var(--text-white);
+    }
+
+    .nav-links > li > a:hover::after { width: 100%; }
+
+    /* Dropdown toggle caret */
+    .nav-links > li > a .caret {
+      font-size: 0.65rem;
+      margin-left: 5px;
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+
+    .nav-links > li:hover > a .caret { transform: rotate(180deg); }
+
+    /* ── Dropdown Menu ── */
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      min-width: 210px;
+      background: rgba(11, 15, 25, 0.65);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 8px 0;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,242,254,0.15);
+    }
+
+    /* Small arrow pointer */
+    .dropdown::before {
+      content: '';
+      position: absolute;
+      top: -7px; left: 50%;
+      transform: translateX(-50%);
+      width: 14px; height: 14px;
+      background: rgba(11, 15, 25, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: none;
+      border-right: none;
+      rotate: 45deg;
+      border-radius: 2px;
+    }
+
+    .nav-links > li:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dropdown__item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: var(--ease);
+    }
+
+    .dropdown__item:hover {
+      color: var(--text-white);
+      background: rgba(0, 242, 254, 0.07);
+    }
+
+    .dropdown__item i {
+      width: 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      background: var(--grad-cyan);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Nav CTA ── */
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: var(--ease-bounce);
+      text-decoration: none;
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-glass);
+    }
+
+    .btn--ghost:hover {
+      color: var(--text-white);
+      border-color: rgba(0,242,254,0.3);
+      background: rgba(0,242,254,0.06);
+    }
+
+    .btn--primary {
+      background: var(--grad-cyan);
+      color: var(--bg-deep);
+      font-weight: 700;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn--primary:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-btn-hover);
+    }
+
+    /* ── Hamburger ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px; height: 40px;
+      background: none;
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      padding: 8px;
+      transition: var(--ease);
+      position: relative;
+      z-index: 1100;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--text-white);
+      transition: var(--ease);
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Mobile Menu ── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: rgba(11, 15, 25, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 1.5rem;
+      z-index: 999;
+      transform: translateY(-20px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .mobile-menu.open {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-menu ul { list-style: none; }
+
+    .mobile-menu ul li a {
+      display: block;
+      padding: 13px 0;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-glass);
+      transition: var(--ease);
+    }
+
+    .mobile-menu ul li a:hover { color: var(--text-white); padding-left: 6px; }
+
+    .mobile-menu .mobile-sub {
+      padding-left: 1rem;
+    }
+
+    .mobile-menu .mobile-sub a {
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .mobile-menu .mobile-cta {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-menu .mobile-cta .btn {
+      justify-content: center;
+      padding: 13px;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       6. HERO SECTION
+    ───────────────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: calc(var(--nav-h) + 3rem) clamp(1.25rem, 6vw, 4rem) 5rem;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Radial glow behind hero text */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--grad-hero);
+      pointer-events: none;
+    }
+
+    /* Floating geometric shapes */
+    .hero__shape {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero__shape--ring {
+      border: 1.5px solid rgba(0, 242, 254, 0.18);
+      animation: rotateRing 40s linear infinite;
+    }
+
+    .hero__shape--1 {
+      width: 600px; height: 600px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .hero__shape--2 {
+      width: 900px; height: 900px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-duration: 70s;
+      border-color: rgba(127, 0, 255, 0.10);
+    }
+    .hero__shape--3 {
+      width: 1200px; height: 1200px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-duration: 100s;
+      animation-direction: reverse;
+      border-color: rgba(0, 242, 254, 0.05);
+    }
+
+    @keyframes rotateRing {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatParticle linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatParticle {
+      0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0.5; }
+      50%  { transform: translateY(-30px) translateX(15px) scale(1.2); opacity: 1; }
+      100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.5; }
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      border: 1px solid rgba(0, 242, 254, 0.2);
+      background: rgba(0, 242, 254, 0.06);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cyan-start);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .hero__badge i { font-size: 0.65rem; }
+
+    .hero__title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 7vw, 5.5rem);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      color: var(--text-white);
+      max-width: 900px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease 0.15s forwards;
+      opacity: 0;
+    }
+
+    .hero__tagline {
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 620px;
+      font-weight: 400;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+      opacity: 0;
+    }
+
+    .hero__cta-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s ease 0.45s forwards;
+      opacity: 0;
+    }
+
+    .btn--hero {
+      padding: 15px 36px;
+      font-size: 1rem;
+      border-radius: 50px;
+    }
+
+    .btn--hero-ghost {
+      padding: 14px 30px;
+      font-size: 0.95rem;
+      border-radius: 50px;
+      color: var(--text-white);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .btn--hero-ghost:hover {
+      border-color: rgba(0,242,254,0.4);
+      background: rgba(0,242,254,0.07);
+      transform: translateY(-3px);
+    }
+
+    /* Scroll indicator */
+    .hero__scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: fadeUp 1s ease 0.8s forwards;
+      opacity: 0;
+    }
+
+    .hero__scroll .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--cyan-start), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.15); }
+    }
+
+    /* Hero stats */
+    .hero__stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(2rem, 5vw, 4rem);
+      flex-wrap: wrap;
+      margin-top: 3.5rem;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+      opacity: 0;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat__number {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      background: var(--grad-cyan);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .stat__label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 40px;
+      background: var(--border-glass);
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       7. FEATURES SECTION
+    ───────────────────────────────────────────────────────────── */
+    .features {
+      position: relative;
+      z-index: 1;
+      padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 6vw, 4rem);
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan-start);
+      margin-bottom: 1rem;
+    }
+
+    .section-label::before,
+    .section-label::after {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 30px;
+      background: var(--grad-cyan);
+    }
+
+    .section__header {
+      text-align: center;
+      margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .section__title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.18;
+      letter-spacing: -1px;
+      color: var(--text-white);
+      margin-bottom: 1rem;
+    }
+
+    .section__subtitle {
+      color: var(--text-muted);
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ── Feature Cards Grid ── */
+    .features__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(16px) saturate(120%);
+      -webkit-backdrop-filter: blur(16px) saturate(120%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2rem;
+      overflow: hidden;
+      transition: var(--ease-bounce);
+      cursor: default;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    /* Gradient stroke on hover */
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      padding: 1px;
+      background: var(--grad-cyan);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+              mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Radial glow spot inside card */
+    .feature-card::after {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 242, 254, 0.12), transparent 70%);
+      transition: var(--ease);
+      pointer-events: none;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 242, 254, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-card:hover::after {
+      top: -40px; right: -40px;
+      width: 260px; height: 260px;
+    }
+
+    .feature-card__icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px; height: 56px;
+      border-radius: var(--radius-md);
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid rgba(0, 242, 254, 0.15);
+      margin-bottom: 1.5rem;
+      transition: var(--ease-bounce);
+    }
+
+    .feature-card__icon-wrap i {
+      font-size: 1.4rem;
+      background: var(--grad-cyan);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: var(--ease);
+    }
+
+    .feature-card:hover .feature-card__icon-wrap {
+      background: rgba(0, 242, 254, 0.18);
+      border-color: rgba(0, 242, 254, 0.35);
+      transform: translateY(-4px) scale(1.08);
+      box-shadow: 0 8px 24px rgba(0,242,254,0.2);
+    }
+
+    .feature-card:nth-child(2) .feature-card__icon-wrap { background: rgba(127,0,255,0.1); border-color: rgba(127,0,255,0.2); }
+    .feature-card:nth-child(2) .feature-card__icon-wrap i { background: var(--grad-purple); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .feature-card:nth-child(2)::after { background: radial-gradient(circle, rgba(127,0,255,0.12), transparent 70%); }
+    .feature-card:nth-child(2):hover .feature-card__icon-wrap { background: rgba(127,0,255,0.2); border-color: rgba(127,0,255,0.4); box-shadow: 0 8px 24px rgba(127,0,255,0.25); }
+
+    .feature-card:nth-child(3) .feature-card__icon-wrap { background: rgba(225,0,255,0.08); border-color: rgba(225,0,255,0.18); }
+    .feature-card:nth-child(3) .feature-card__icon-wrap i { background: linear-gradient(135deg, #E100FF, #7F00FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .feature-card:nth-child(3)::after { background: radial-gradient(circle, rgba(225,0,255,0.10), transparent 70%); }
+
+    .feature-card:nth-child(4) .feature-card__icon-wrap { background: rgba(79,172,254,0.1); border-color: rgba(79,172,254,0.2); }
+
+    .feature-card__tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan-start);
+      margin-bottom: 0.6rem;
+      opacity: 0.75;
+    }
+
+    .feature-card__title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text-white);
+      margin-bottom: 0.75rem;
+      line-height: 1.35;
+    }
+
+    .feature-card__desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+
+    .feature-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--cyan-start);
+      transition: var(--ease);
+    }
+
+    .feature-card__link:hover { gap: 10px; }
+
+    .feature-card__link i { font-size: 0.75rem; }
+
+    /* ─────────────────────────────────────────────────────────────
+       8. SERVICES HIGHLIGHT STRIP
+    ───────────────────────────────────────────────────────────── */
+    .services-strip {
+      position: relative;
+      z-index: 1;
+      padding: 0 clamp(1.25rem, 6vw, 4rem) clamp(4rem, 10vw, 8rem);
+    }
+
+    .services-strip__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+    }
+
+    .services-strip__content { }
+
+    .services-strip__content .section-label { margin-bottom: 1.25rem; }
+
+    .services-strip__title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.18;
+      letter-spacing: -1px;
+      margin-bottom: 1.25rem;
+    }
+
+    .services-strip__desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .service-list__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .service-list__icon {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: rgba(0,242,254,0.1);
+      border: 1px solid rgba(0,242,254,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .service-list__icon i {
+      font-size: 0.75rem;
+      background: var(--grad-cyan);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .service-list__text strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-white);
+      margin-bottom: 2px;
+    }
+
+    .service-list__text span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Glass dashboard card (right side) */
+    .services-strip__visual {
+      position: relative;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(0,242,254,0.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .glass-card__header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .glass-card__header .dots { display: flex; gap: 6px; }
+
+    .glass-card__header .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot--red   { background: #FF5F57; }
+    .dot--yellow{ background: #FFBD2E; }
+    .dot--green { background: #28CA41; }
+
+    .glass-card__title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-weight: 500;
+    }
+
+    .metric-rows { display: flex; flex-direction: column; gap: 1rem; }
+
+    .metric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      min-width: 120px;
+    }
+
+    .metric-bar-wrap {
+      flex: 1;
+      height: 6px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .metric-bar {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--grad-cyan);
+      transform-origin: left;
+      animation: growBar 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      transform: scaleX(0);
+    }
+
+    .metric-bar--purple { background: var(--grad-purple); animation-delay: 0.2s; }
+    .metric-bar--hot    { background: linear-gradient(135deg, #E100FF, #7F00FF); animation-delay: 0.4s; }
+    .metric-bar--teal   { background: linear-gradient(135deg, #00F2FE, #0A84FF); animation-delay: 0.6s; }
+
+    @keyframes growBar {
+      to { transform: scaleX(1); }
+    }
+
+    .metric-value {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-white);
+      min-width: 40px;
+      text-align: right;
+    }
+
+    .glass-card__footer {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .uptime-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #28CA41;
+    }
+
+    .uptime-badge .pulse-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #28CA41;
+      box-shadow: 0 0 8px #28CA41;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.4); opacity: 0.7; }
+    }
+
+    .glass-card__footer span:last-child {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Floating mini badges on visual */
+    .floating-badge {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(16px) saturate(120%);
+      -webkit-backdrop-filter: blur(16px) saturate(120%);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+
+    .floating-badge--1 {
+      top: -20px; right: -20px;
+      color: var(--cyan-start);
+      animation-delay: -1s;
+    }
+
+    .floating-badge--2 {
+      bottom: -18px; left: -24px;
+      color: #28CA41;
+      animation-delay: -3s;
+      animation-duration: 5s;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       9. FOOTER
+    ───────────────────────────────────────────────────────────── */
+    .footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border-glass);
+      padding: 2.5rem clamp(1.25rem, 6vw, 4rem);
+    }
+
+    .footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer__copy {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer__copy strong { color: var(--text-white); }
+
+    .footer__links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer__link {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .footer__link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: var(--grad-cyan);
+      transition: width 0.3s ease;
+    }
+
+    .footer__link:hover { color: var(--text-white); }
+    .footer__link:hover::after { width: 100%; }
+
+    /* ─────────────────────────────────────────────────────────────
+       10. ANIMATIONS (fade-up)
+    ───────────────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll-triggered reveal — JavaScript adds .revealed */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal--delay-1 { transition-delay: 0.1s; }
+    .reveal--delay-2 { transition-delay: 0.2s; }
+    .reveal--delay-3 { transition-delay: 0.3s; }
+    .reveal--delay-4 { transition-delay: 0.4s; }
+
+    /* ─────────────────────────────────────────────────────────────
+       11. RESPONSIVE BREAKPOINTS
+    ───────────────────────────────────────────────────────────── */
+
+    /* Tablet & below */
+    @media (max-width: 900px) {
+      .services-strip__inner {
+        grid-template-columns: 1fr;
+      }
+      .services-strip__visual { order: -1; }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      :root { --nav-h: 66px; }
+
+      .nav-links,
+      .nav-cta { display: none; }
+
+      .hamburger { display: flex; }
+
+      .hero__title { letter-spacing: -1px; }
+
+      .stat-divider { display: none; }
+
+      .features__grid { grid-template-columns: 1fr; }
+
+      .footer__inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* Very small screens */
+    @media (max-width: 400px) {
+      .hero__cta-group { flex-direction: column; width: 100%; }
+      .hero__cta-group .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       BACKGROUND LAYER — Orbs + Grid
+  ============================================================ -->
+  <div class="orbs-layer" aria-hidden="true">
+    <div class="orb orb--1"></div>
+    <div class="orb orb--2"></div>
+    <div class="orb orb--3"></div>
+    <div class="orb orb--4"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header role="banner">
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
+      <div class="navbar__inner">
+
+        <!-- Logo -->
+        <a href="#home" class="logo" aria-label="MainCrafts — Home">
+          <div class="logo__icon" aria-hidden="true">
+            <i class="fa-solid fa-atom"></i>
+          </div>
+          Main<span>Crafts</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <ul class="nav-links" role="list">
+          <li>
+            <a href="index.html" class="active" aria-current="page">Home</a>
+          </li>
+          <li>
+            <a href="index.html#features">Features</a>
+          </li>
+          <li>
+            <a href="about.html">About</a>
+          </li>
+          <li>
+            <a href="contact.html">Contact</a>
+          </li>
+        </ul>
+
+        <!-- Desktop CTA Buttons -->
+        <div class="nav-cta">
+          <a href="#contact" class="btn btn--ghost" id="nav-login-btn">Log In</a>
+          <a href="#features" class="btn btn--primary" id="nav-getstarted-btn">
+            Get Started <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- Hamburger (Mobile) -->
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+
+      </div><!-- /.navbar__inner -->
+    </nav>
+
+    <!-- Mobile Slide-Down Menu -->
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="index.html" class="mobile-link">Home</a></li>
+        <li><a href="index.html#features" class="mobile-link">Features</a></li>
+        <li><a href="about.html" class="mobile-link">About</a></li>
+        <li><a href="contact.html" class="mobile-link">Contact</a></li>
+      </ul>
+      <div class="mobile-cta">
+        <a href="#contact" class="btn btn--ghost" id="mobile-login-btn">Log In</a>
+        <a href="#features" class="btn btn--primary" id="mobile-getstarted-btn">
+          Get Started <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main>
+
+    <!-- ── HERO SECTION ── -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+
+      <!-- Animated concentric rings -->
+      <div class="hero__shape hero__shape--ring hero__shape--1" aria-hidden="true"></div>
+      <div class="hero__shape hero__shape--ring hero__shape--2" aria-hidden="true"></div>
+      <div class="hero__shape hero__shape--ring hero__shape--3" aria-hidden="true"></div>
+
+      <!-- Floating particles -->
+      <div class="particle" aria-hidden="true"
+        style="width:5px;height:5px;background:var(--cyan-start);top:18%;left:15%;animation-duration:7s;opacity:0.6;box-shadow:0 0 8px var(--cyan-start)">
+      </div>
+      <div class="particle" aria-hidden="true"
+        style="width:3px;height:3px;background:var(--purple-hot);top:72%;left:80%;animation-duration:9s;animation-delay:-4s;opacity:0.5;box-shadow:0 0 6px var(--purple-hot)">
+      </div>
+      <div class="particle" aria-hidden="true"
+        style="width:4px;height:4px;background:var(--cyan-end);top:55%;left:8%;animation-duration:11s;animation-delay:-7s;opacity:0.4;box-shadow:0 0 7px var(--cyan-end)">
+      </div>
+      <div class="particle" aria-hidden="true"
+        style="width:6px;height:6px;background:var(--purple-accent);top:25%;left:88%;animation-duration:8s;animation-delay:-2s;opacity:0.5;box-shadow:0 0 10px var(--purple-accent)">
+      </div>
+      <div class="particle" aria-hidden="true"
+        style="width:3px;height:3px;background:var(--cyan-start);top:82%;left:35%;animation-duration:12s;animation-delay:-5s;opacity:0.45;box-shadow:0 0 6px var(--cyan-start)">
+      </div>
+
+      <!-- Badge -->
+      <div class="hero__badge" role="presentation">
+        <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+        Now in Public Beta &mdash; Join 12,000+ Teams
+      </div>
+
+      <!-- Main Heading -->
+      <h1 class="hero__title" id="hero-heading">
+        Build Smarter with<br>
+        <span class="gradient-text">MainCrafts</span>
+      </h1>
+
+      <!-- Tagline -->
+      <p class="hero__tagline">
+        Defy gravity with next-generation architecture.&nbsp;Elevate your
+        workflow into a seamless, weightless digital ecosystem.
+      </p>
+
+      <!-- CTA Group -->
+      <div class="hero__cta-group">
+        <a href="#features" class="btn btn--primary btn--hero" id="hero-getstarted-btn">
+          Get Started Free <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a href="#services" class="btn btn--hero-ghost" id="hero-demo-btn">
+          <i class="fa-solid fa-play" aria-hidden="true"></i>
+          Watch Demo
+        </a>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="hero__stats" aria-label="Key statistics">
+        <div class="stat">
+          <div class="stat__number">99.9%</div>
+          <div class="stat__label">Uptime SLA</div>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <div class="stat__number">3.2ms</div>
+          <div class="stat__label">Avg Latency</div>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <div class="stat__number">50x</div>
+          <div class="stat__label">Faster Builds</div>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <div class="stat__number">∞</div>
+          <div class="stat__label">Scalability</div>
+        </div>
+      </div>
+
+      <!-- Scroll Cue -->
+      <div class="hero__scroll" aria-hidden="true">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+
+    </section><!-- /.hero -->
+
+    <!-- ── FEATURES SECTION ── -->
+    <section class="features" id="features" aria-labelledby="features-heading">
+      <div class="section__header reveal">
+        <div class="section-label">
+          <span aria-hidden="true"></span>
+          Core Capabilities
+          <span aria-hidden="true"></span>
+        </div>
+        <h2 class="section__title" id="features-heading">
+          Engineered for the<br>
+          <span class="gradient-text">Next Dimension</span>
+        </h2>
+        <p class="section__subtitle">
+          Every feature is crafted to make your stack feel weightless&nbsp;&mdash;
+          eliminating friction at every layer of your workflow.
+        </p>
+      </div>
+
+      <div class="features__grid">
+
+        <!-- Card 1: Zero Gravity Speed -->
+        <article class="feature-card reveal reveal--delay-1" aria-labelledby="feat-1-title">
+          <div class="feature-card__icon-wrap">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          </div>
+          <span class="feature-card__tag">Performance</span>
+          <h3 class="feature-card__title" id="feat-1-title">Zero Gravity Speed</h3>
+          <p class="feature-card__desc">
+            Sub-millisecond response times powered by an edge-native runtime.
+            Experience a build pipeline that feels instantaneous, no matter
+            the complexity of your architecture.
+          </p>
+          <a href="#services" class="feature-card__link" aria-label="Learn more about Zero Gravity Speed">
+            Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
+
+        <!-- Card 2: Fluid Responsiveness -->
+        <article class="feature-card reveal reveal--delay-2" aria-labelledby="feat-2-title">
+          <div class="feature-card__icon-wrap">
+            <i class="fa-solid fa-water" aria-hidden="true"></i>
+          </div>
+          <span class="feature-card__tag" style="color: var(--purple-hot);">Adaptability</span>
+          <h3 class="feature-card__title" id="feat-2-title">Fluid Responsiveness</h3>
+          <p class="feature-card__desc">
+            Intelligent auto-scaling that adapts to traffic spikes in real time.
+            Your system flows and contracts like water — always the perfect
+            fit for the workload at hand.
+          </p>
+          <a href="#services" class="feature-card__link" style="color: var(--purple-hot);" aria-label="Learn more about Fluid Responsiveness">
+            Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
+
+        <!-- Card 3: Infinite Scalability -->
+        <article class="feature-card reveal reveal--delay-3" aria-labelledby="feat-3-title">
+          <div class="feature-card__icon-wrap">
+            <i class="fa-solid fa-infinity" aria-hidden="true"></i>
+          </div>
+          <span class="feature-card__tag" style="color: var(--purple-accent);">Scalability</span>
+          <h3 class="feature-card__title" id="feat-3-title">Infinite Scalability</h3>
+          <p class="feature-card__desc">
+            Horizontal and vertical scaling with zero downtime. From startup
+            MVP to planetary-scale enterprise, MainCrafts grows transparently
+            alongside your ambitions.
+          </p>
+          <a href="#services" class="feature-card__link" style="color: var(--purple-accent);" aria-label="Learn more about Infinite Scalability">
+            Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
+
+        <!-- Card 4: Aero Analytics -->
+        <article class="feature-card reveal reveal--delay-4" aria-labelledby="feat-4-title">
+          <div class="feature-card__icon-wrap">
+            <i class="fa-solid fa-chart-bar" aria-hidden="true"></i>
+          </div>
+          <span class="feature-card__tag">Intelligence</span>
+          <h3 class="feature-card__title" id="feat-4-title">Aero Analytics</h3>
+          <p class="feature-card__desc">
+            AI-powered observability dashboards that surface insights before
+            issues surface. Real-time telemetry, anomaly detection, and
+            predictive performance tuning — all in one view.
+          </p>
+          <a href="#services" class="feature-card__link" aria-label="Learn more about Aero Analytics">
+            Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
+
+      </div><!-- /.features__grid -->
+    </section><!-- /.features -->
+
+    <!-- ── SERVICES SECTION ── -->
+    <section class="services-strip" id="services" aria-labelledby="services-heading">
+      <div class="services-strip__inner">
+
+        <!-- Left: Content -->
+        <div class="services-strip__content reveal">
+          <div class="section-label">
+            <span aria-hidden="true"></span>
+            Our Services
+            <span aria-hidden="true"></span>
+          </div>
+
+          <h2 class="section__title services-strip__title" id="services-heading">
+            The Full Stack of<br>
+            <span class="gradient-text">Antigravity Power</span>
+          </h2>
+
+          <p class="services-strip__desc">
+            Three flagship services, each designed to eliminate bottlenecks
+            and give your team an orbital velocity advantage over the competition.
+          </p>
+
+          <ul class="service-list" role="list">
+            <li class="service-list__item">
+              <div class="service-list__icon">
+                <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+              </div>
+              <div class="service-list__text">
+                <strong>Cloud Floating</strong>
+                <span>Serverless compute that drifts effortlessly across availability zones with zero cold-start overhead.</span>
+              </div>
+            </li>
+            <li class="service-list__item">
+              <div class="service-list__icon">
+                <i class="fa-solid fa-atom" aria-hidden="true"></i>
+              </div>
+              <div class="service-list__text">
+                <strong>Quantum Scale</strong>
+                <span>Distributed orchestration layer powered by a purpose-built consensus algorithm for absolute consistency.</span>
+              </div>
+            </li>
+            <li class="service-list__item">
+              <div class="service-list__icon">
+                <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+              </div>
+              <div class="service-list__text">
+                <strong>Aero Analytics</strong>
+                <span>Full-spectrum observability with ML-driven anomaly detection and self-healing runbook automation.</span>
+              </div>
+            </li>
+          </ul>
+
+          <a href="#features" class="btn btn--primary" id="services-explore-btn">
+            Explore All Services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- Right: Decorative Glass Dashboard Card -->
+        <div class="services-strip__visual reveal reveal--delay-2">
+          <div class="glass-card">
+
+            <!-- Window chrome dots -->
+            <div class="glass-card__header">
+              <div class="dots" aria-hidden="true">
+                <div class="dot dot--red"></div>
+                <div class="dot dot--yellow"></div>
+                <div class="dot dot--green"></div>
+              </div>
+              <span class="glass-card__title">MainCrafts Dashboard &mdash; Live</span>
+            </div>
+
+            <!-- Metric bars -->
+            <div class="metric-rows" aria-label="Live performance metrics">
+              <div class="metric-row">
+                <span class="metric-label">Cloud Floating</span>
+                <div class="metric-bar-wrap">
+                  <div class="metric-bar" style="width:92%;" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <span class="metric-value">92%</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Quantum Scale</span>
+                <div class="metric-bar-wrap">
+                  <div class="metric-bar metric-bar--purple" style="width:78%;" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <span class="metric-value">78%</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Aero Analytics</span>
+                <div class="metric-bar-wrap">
+                  <div class="metric-bar metric-bar--hot" style="width:85%;" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <span class="metric-value">85%</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Edge Cache Hit</span>
+                <div class="metric-bar-wrap">
+                  <div class="metric-bar metric-bar--teal" style="width:97%;" role="progressbar" aria-valuenow="97" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <span class="metric-value">97%</span>
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="glass-card__footer">
+              <div class="uptime-badge">
+                <div class="pulse-dot" aria-hidden="true"></div>
+                All Systems Operational
+              </div>
+              <span>Updated just now</span>
+            </div>
+
+          </div><!-- /.glass-card -->
+
+          <!-- Floating accent badges -->
+          <div class="floating-badge floating-badge--1" aria-hidden="true">
+            <i class="fa-solid fa-bolt" style="color:var(--cyan-start)"></i>
+            3.2ms latency
+          </div>
+          <div class="floating-badge floating-badge--2" aria-hidden="true">
+            <i class="fa-solid fa-shield-halved" style="color:#28CA41"></i>
+            SOC 2 Certified
+          </div>
+
+        </div><!-- /.services-strip__visual -->
+
+      </div><!-- /.services-strip__inner -->
+    </section><!-- /.services-strip -->
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" id="contact" aria-label="Site footer">
+    <div class="footer__inner">
+      <p class="footer__copy">
+        Copyright &copy; 2025 <strong>MainCrafts</strong>. All rights reserved.
+      </p>
+      <nav aria-label="Footer links">
+        <div class="footer__links">
+          <a href="#" class="footer__link" id="footer-privacy-link">Privacy Policy</a>
+          <a href="#" class="footer__link" id="footer-terms-link">Terms of Service</a>
+          <a href="#contact" class="footer__link" id="footer-contact-link">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT — Navbar Scroll, Hamburger, Scroll Reveal
+  ============================================================ -->
+  <script>
+    /* ── 1. Navbar Scroll Effect ──────────────────────────────── */
+    const navbar   = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    /* ── 2. Hamburger / Mobile Menu ───────────────────────────── */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+      mobileMenu.classList.toggle('open', isOpen);
+    });
+
+    // Close mobile menu on link click
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // Close on outside click
+    document.addEventListener('click', (e) => {
+      if (!navbar.contains(e.target)) {
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.remove('open');
+      }
+    });
+
+    /* ── 3. Scroll-Reveal (IntersectionObserver) ──────────────── */
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target); // only animate once
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ── 4. Active Nav Link on Scroll ────────────────────────── */
+    const sections   = document.querySelectorAll('section[id], footer[id]');
+    const navAnchors = document.querySelectorAll('.nav-links > li > a');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navAnchors.forEach(a => {
+            a.classList.toggle(
+              'active',
+              a.getAttribute('href') === `#${id}`
+            );
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(s => sectionObserver.observe(s));
+
+    /* ── 5. Metric bars animate on scroll ────────────────────── */
+    // The bars use CSS animation (growBar) triggered once they're visible via
+    // the reveal observer above, which adds the 'revealed' class to the parent.
+    // The bars themselves start with transform: scaleX(0) and animate via CSS.
+  </script>
+
+</body>
+</html>
